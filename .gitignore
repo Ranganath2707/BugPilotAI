@@ -1,0 +1,36 @@
+
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Testing files
+.pytest_cache/
+test-results/
+playwright-report/
+screenshots/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log
+
+# Frontend dependencies
+node_modules/
+
+# Build files
+dist/
+build/
+
+# IDE settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
