@@ -1,0 +1,200 @@
+
+{
+    "project_name": "BugPilot AI",
+    "application_name": "SauceDemo",
+    "base_url": "https://www.saucedemo.com/",
+    "module": "Login",
+    "test_cases": [
+        {
+            "test_case_id": "TC_LOGIN_001",
+            "scenario": "Verify login with valid credentials",
+            "type": "Positive",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "https://www.saucedemo.com/"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#user-name",
+                    "value": "standard_user"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#password",
+                    "value": "secret_sauce"
+                },
+                {
+                    "action": "click",
+                    "selector": "#login-button"
+                },
+                {
+                    "action": "assert_url",
+                    "value": "https://www.saucedemo.com/inventory.html"
+                }
+            ],
+            "expected_result": "User should successfully log in"
+        },
+        {
+            "test_case_id": "TC_LOGIN_002",
+            "scenario": "Verify login with invalid password",
+            "type": "Negative",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "https://www.saucedemo.com/"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#user-name",
+                    "value": "standard_user"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#password",
+                    "value": "wrong_password"
+                },
+                {
+                    "action": "click",
+                    "selector": "#login-button"
+                },
+                {
+                    "action": "assert_text",
+                    "selector": "[data-test='error']",
+                    "value": "Username and password do not match"
+                }
+            ],
+            "expected_result": "Invalid credentials error should be displayed"
+        },
+        {
+            "test_case_id": "TC_LOGIN_003",
+            "scenario": "Verify login with empty username",
+            "type": "Negative",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "https://www.saucedemo.com/"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#user-name",
+                    "value": ""
+                },
+                {
+                    "action": "fill",
+                    "selector": "#password",
+                    "value": "secret_sauce"
+                },
+                {
+                    "action": "click",
+                    "selector": "#login-button"
+                },
+                {
+                    "action": "assert_text",
+                    "selector": "[data-test='error']",
+                    "value": "Username is required"
+                }
+            ],
+            "expected_result": "Username required error should be displayed"
+        },
+        {
+            "test_case_id": "TC_LOGIN_004",
+            "scenario": "Verify login with empty password",
+            "type": "Negative",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "https://www.saucedemo.com/"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#user-name",
+                    "value": "standard_user"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#password",
+                    "value": ""
+                },
+                {
+                    "action": "click",
+                    "selector": "#login-button"
+                },
+                {
+                    "action": "assert_text",
+                    "selector": "[data-test='error']",
+                    "value": "Password is required"
+                }
+            ],
+            "expected_result": "Password required error should be displayed"
+        },
+        {
+            "test_case_id": "TC_LOGIN_005",
+            "scenario": "Verify login with locked-out user",
+            "type": "Negative",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "https://www.saucedemo.com/"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#user-name",
+                    "value": "locked_out_user"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#password",
+                    "value": "secret_sauce"
+                },
+                {
+                    "action": "click",
+                    "selector": "#login-button"
+                },
+                {
+                    "action": "assert_text",
+                    "selector": "[data-test='error']",
+                    "value": "Sorry, this user has been locked out"
+                }
+            ],
+            "expected_result": "Locked-out user error should be displayed"
+        },
+        {
+            "test_case_id": "TC_LOGIN_006",
+            "scenario": "Verify login with invalid username",
+            "type": "Negative",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "https://www.saucedemo.com/"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#user-name",
+                    "value": "invalid_user"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#password",
+                    "value": "secret_sauce"
+                },
+                {
+                    "action": "click",
+                    "selector": "#login-button"
+                },
+                {
+                    "action": "assert_text",
+                    "selector": "[data-test='error']",
+                    "value": "Username and password do not match"
+                }
+            ],
+            "expected_result": "Invalid credentials error should be displayed"
+        }
+    ]
+}

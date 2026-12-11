@@ -4,72 +4,102 @@
 ## Intelligent Software Testing and Documentation Platform
 
 BugPilot AI is an AI-powered software testing platform
-being developed to automate test scenario generation,
-test case preparation, functional testing, defect reporting,
-and software testing documentation.
+under development, designed to automate test case
+generation, test execution, evidence collection,
+defect reporting and software testing documentation.
 
-The project aims to reduce manual testing effort through
-Generative AI and a reusable browser automation engine.
+## Problem Statement
+
+Manual software testing requires significant time
+and effort to prepare test scenarios, write test cases,
+execute tests, capture screenshots and maintain
+testing documentation.
+
+BugPilot AI aims to reduce repetitive testing activities
+through reusable automation, intelligent test generation
+and automated documentation.
 
 ## Project Objectives
 
-- Automatically identify website elements.
-- Generate test scenarios using Generative AI.
-- Generate detailed test cases.
-- Execute tests without writing individual automation scripts.
-- Capture screenshots and testing evidence.
-- Generate defect report drafts.
-- Generate Excel and PDF testing reports.
-- Provide a centralized testing analytics dashboard.
+- Automate test scenario and test case generation.
+- Execute web application tests dynamically.
+- Reduce repetitive manual testing activities.
+- Automatically capture testing evidence.
+- Generate structured execution reports.
+- Assist testers with defect identification and reporting.
+- Provide centralized testing analytics.
 
-## Current Implemented Features
+## Current Features
 
-- Playwright browser automation.
-- Automated login testing.
-- Positive and negative test cases.
-- Pytest integration.
-- Headless browser execution.
-- Failure screenshot and trace configuration.
-- Automated pass and fail validation.
+- Playwright browser automation
+- Reusable browser management
+- Reusable browser actions
+- Parameterized testing using Pytest
+- JSON-based test case definitions
+- Dynamic test execution engine
+- Test case validation
+- Headed and headless execution
+- Automatic PASS, FAIL and ERROR identification
+- Execution duration tracking
+- Failed step and action identification
+- Automatic screenshot evidence
+- Timestamp-based evidence filenames
+- JSON execution reports
+- CSV execution reports
+- Command-line test file selection
 
-## Current Test Cases
+## Current Technology Stack
 
-| Test Case ID | Scenario | Status |
-|---|---|---|
-| TC_LOGIN_001 | Valid Login | Passed |
-| TC_LOGIN_002 | Invalid Password | Passed |
-| TC_LOGIN_003 | Empty Username | Passed |
-| TC_LOGIN_004 | Empty Password | Passed |
+| Technology | Purpose |
+|------------|---------|
+| Python | Core programming language |
+| Playwright | Browser automation |
+| Pytest | Automated testing |
+| JSON | Test case definitions |
+| CSV | Execution report export |
+| Git | Version control |
+| GitHub | Source code management |
 
-## Initial Test Execution Results
-
-- Total Test Cases: 4
-- Passed: 4
-- Failed: 0
-- Pass Percentage: 100%
-- Execution Time: 9.63 seconds
-- Warnings: 1
-
-## Technology Stack
-
-### Currently Used
-
-- Python
-- Playwright
-- Pytest
-- Git
-- GitHub
-
-### Planned Technologies
+## Planned Technology Stack
 
 - FastAPI
 - React
+- Tailwind CSS
 - PostgreSQL
 - Gemini API
 - Pandas
 - Openpyxl
 - ReportLab
 - Docker
+- GitHub Actions
+
+## Project Structure
+
+    BugPilotAI/
+    ├── automation/
+    │   ├── first_test.py
+    │   └── login_test.py
+    ├── core/
+    │   ├── browser_manager.py
+    │   ├── actions.py
+    │   ├── engine.py
+    │   └── reporter.py
+    ├── tests/
+    │   ├── test_login.py
+    │   └── test_parameterized_login.py
+    ├── test_data/
+    │   └── login_tests.json
+    ├── screenshots/
+    ├── reports/
+    ├── docs/
+    │   └── development_log.md
+    ├── run_tests.py
+    ├── requirements.txt
+    ├── .gitignore
+    └── README.md
+
+Generated screenshots and reports are stored locally
+and excluded from version control.
 
 ## Installation
 
@@ -77,7 +107,7 @@ Create a virtual environment:
 
     python -m venv venv
 
-Activate the virtual environment on Windows PowerShell:
+Activate the virtual environment on Windows:
 
     .\venv\Scripts\Activate.ps1
 
@@ -85,54 +115,110 @@ Install dependencies:
 
     python -m pip install -r requirements.txt
 
-Install Chromium:
+Install Playwright Chromium:
 
     python -m playwright install chromium
 
-## Execute Test Cases
+## Usage
 
-Run browser automation:
+Run dynamic test cases:
 
-    python automation/first_test.py
+    python run_tests.py
 
-Run login automation:
+Run with a visible browser:
 
-    python automation/login_test.py
+    python run_tests.py --headed
 
-Run all test cases:
+Execute a specific JSON test file:
+
+    python run_tests.py --file test_data/login_tests.json
+
+Execute Pytest regression tests:
 
     python -m pytest tests/ -v
 
-Run tests with failure evidence:
+## Supported Dynamic Actions
 
-    python -m pytest tests/ -v --screenshot only-on-failure --tracing retain-on-failure
+| Action | Description |
+|--------|-------------|
+| navigate | Navigate to a website |
+| fill | Enter input values |
+| click | Click an element |
+| assert_url | Verify the current URL |
+| assert_text | Verify element text |
 
-## Future Development
+## Latest Recorded Execution Results
 
-- Dynamic test execution engine
-- Automatic website scanning
-- AI-powered test scenario generation
-- AI-powered test case generation
-- Requirement Traceability Matrix
-- Automatic defect reporting
-- Excel and PDF report generation
-- Testing analytics dashboard
-- REST API testing
-- CI/CD integration
-- Cloud deployment
+Application: SauceDemo
 
-## Project Status
+Module: Login
 
-Under active development.
+| Metric | Result |
+|--------|--------|
+| Total test cases | 6 |
+| Passed | 6 |
+| Failed | 0 |
+| Errors | 0 |
+| Pass percentage | 100% |
+| Execution duration | 17.07 seconds |
+| Screenshots generated | 6 |
+| Reports generated | 2 |
 
-## Responsible Usage
+These results represent one recorded execution.
+Execution duration may vary between runs.
 
-This platform is intended for authorized software testing
-on applications owned by the tester or where explicit
-testing permission has been granted.
+## Execution Reports
+
+BugPilot AI automatically generates:
+
+- JSON execution reports
+- CSV execution reports
+- Screenshot evidence
+
+Reports include test case IDs, scenarios, expected
+results, execution outcomes, status, duration,
+failed steps, failed actions and screenshot paths.
+
+## Development Roadmap
+
+- [x] Project setup
+- [x] Browser automation
+- [x] Parameterized testing
+- [x] Dynamic execution engine
+- [x] JSON-based test execution
+- [x] Structured execution reports
+- [x] Automatic screenshot evidence
+- [ ] Automatic website scanner
+- [ ] AI test scenario generation
+- [ ] AI test case generation
+- [ ] Backend API development
+- [ ] PostgreSQL integration
+- [ ] Automatic defect report generation
+- [ ] Defect and screenshot mapping
+- [ ] Professional Excel and PDF reports
+- [ ] React dashboard
+- [ ] CI/CD integration
+- [ ] Deployment
+
+## Current Limitations
+
+The current version executes manually prepared JSON
+test cases using five supported browser actions.
+
+Automatic website scanning, AI test generation and
+defect management are not yet implemented.
+
+Only trusted test definitions and authorized
+web applications should be used.
 
 ## Developer
 
 Ranganath
 
 Information Science and Engineering
+
+Maharaja Institute of Technology Mysore
+
+## Project Status
+
+Under Active Development

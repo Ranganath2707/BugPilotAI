@@ -34,3 +34,27 @@ build/
 # Operating system files
 .DS_Store
 Thumbs.db
+# Generated execution reports
+reports/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+screenshots/
+reports/
+test-results/
+playwright-report/
+
+.env
+.env.*
+!.env.example
+
+*.log
+node_modules/
+dist/
+build/
+.vscode/
+.DS_Store
+Thumbs.db
