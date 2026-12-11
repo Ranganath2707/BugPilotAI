@@ -58,3 +58,5 @@ build/
 .vscode/
 .DS_Store
 Thumbs.db
+# Generated website scan reports
+scan_results/

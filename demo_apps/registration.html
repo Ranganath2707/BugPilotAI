@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BugPilot AI - Registration Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        form {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input:not([type="radio"]):not([type="checkbox"]),
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            padding: 12px;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+
+        #message {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<form id="registrationForm">
+
+    <h2>Student Registration</h2>
+
+    <label for="studentName">Student Name</label>
+
+    <input
+        type="text"
+        id="studentName"
+        name="studentName"
+        minlength="3"
+        maxlength="50"
+        required
+    >
+
+    <label for="email">Email</label>
+
+    <input
+        type="email"
+        id="email"
+        name="email"
+        required
+    >
+
+    <label for="age">Age</label>
+
+    <input
+        type="number"
+        id="age"
+        name="age"
+        min="18"
+        max="60"
+        required
+    >
+
+    <label for="department">Department</label>
+
+    <select id="department" required>
+
+        <option value="">Select Department</option>
+        <option value="ISE">Information Science</option>
+        <option value="CSE">Computer Science</option>
+        <option value="ECE">Electronics</option>
+
+    </select>
+
+    <p>Gender</p>
+
+    <input type="radio" id="male" name="gender"
+           value="male" required>
+
+    <label for="male">Male</label>
+
+    <input type="radio" id="female" name="gender"
+           value="female">
+
+    <label for="female">Female</label>
+
+    <p>
+
+        <input type="checkbox" id="terms" required>
+
+        <label for="terms">
+            Accept terms and conditions
+        </label>
+
+    </p>
+
+    <button type="submit" id="registerBtn">
+        Register
+    </button>
+
+    <button type="button" id="disabledBtn" disabled>
+        Disabled Button
+    </button>
+
+    <p id="message" hidden></p>
+
+</form>
+
+<script>
+
+    document.getElementById("registrationForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const message =
+                document.getElementById("message");
+
+            message.textContent =
+                "Registration successful";
+
+            message.hidden = false;
+
+        });
+
+</script>
+
+</body>
+</html>

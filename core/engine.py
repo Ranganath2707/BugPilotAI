@@ -9,13 +9,44 @@ from datetime import datetime
 
 class TestExecutionEngine:
 
+    
     SUPPORTED_ACTIONS = {
+
         "navigate": ("url",),
+
         "fill": ("selector", "value"),
+
         "click": ("selector",),
+
+        "select": ("selector", "value"),
+
+        "check": ("selector",),
+
+        "uncheck": ("selector",),
+
+        "clear": ("selector",),
+
+        "press": ("selector", "value"),
+
         "assert_url": ("value",),
-        "assert_text": ("selector", "value")
+
+        "assert_text": ("selector", "value"),
+
+        "assert_visible": ("selector",),
+
+        "assert_hidden": ("selector",),
+
+        "assert_enabled": ("selector",),
+
+        "assert_disabled": ("selector",),
+
+        "assert_value": ("selector", "value"),
+
+        "assert_checked": ("selector",),
+
+        "assert_unchecked": ("selector",)
     }
+
 
     def __init__(self, headless=True):
 
@@ -118,6 +149,7 @@ class TestExecutionEngine:
                     f"No assertion found in {test_id}"
                 )
 
+    
     def execute_step(self, actions, step):
 
         action = step["action"]
@@ -137,6 +169,32 @@ class TestExecutionEngine:
 
             actions.click(step["selector"])
 
+        elif action == "select":
+
+            actions.select(
+                step["selector"],
+                step["value"]
+            )
+
+        elif action == "check":
+
+            actions.check(step["selector"])
+
+        elif action == "uncheck":
+
+            actions.uncheck(step["selector"])
+
+        elif action == "clear":
+
+            actions.clear(step["selector"])
+
+        elif action == "press":
+
+            actions.press(
+                step["selector"],
+                step["value"]
+            )
+
         elif action == "assert_url":
 
             actions.assert_url(step["value"])
@@ -146,6 +204,49 @@ class TestExecutionEngine:
             actions.assert_text(
                 step["selector"],
                 step["value"]
+            )
+
+        elif action == "assert_visible":
+
+            actions.assert_visible(
+                step["selector"]
+            )
+
+        elif action == "assert_hidden":
+
+            actions.assert_hidden(
+                step["selector"]
+            )
+
+        elif action == "assert_enabled":
+
+            actions.assert_enabled(
+                step["selector"]
+            )
+
+        elif action == "assert_disabled":
+
+            actions.assert_disabled(
+                step["selector"]
+            )
+
+        elif action == "assert_value":
+
+            actions.assert_value(
+                step["selector"],
+                step["value"]
+            )
+
+        elif action == "assert_checked":
+
+            actions.assert_checked(
+                step["selector"]
+            )
+
+        elif action == "assert_unchecked":
+
+            actions.assert_unchecked(
+                step["selector"]
             )
 
         else:

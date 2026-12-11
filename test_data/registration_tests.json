@@ -1,0 +1,167 @@
+
+{
+    "project_name": "BugPilot AI",
+    "application_name": "Registration Demo",
+    "base_url": "http://127.0.0.1:8000/",
+    "module": "Student Registration",
+    "test_cases": [
+        {
+            "test_case_id": "TC_REG_001",
+            "scenario": "Verify successful student registration",
+            "type": "Positive",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#studentName",
+                    "value": "Test Student"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#email",
+                    "value": "student@example.com"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#age",
+                    "value": "22"
+                },
+                {
+                    "action": "select",
+                    "selector": "#department",
+                    "value": "ISE"
+                },
+                {
+                    "action": "check",
+                    "selector": "#male"
+                },
+                {
+                    "action": "check",
+                    "selector": "#terms"
+                },
+                {
+                    "action": "assert_checked",
+                    "selector": "#terms"
+                },
+                {
+                    "action": "assert_value",
+                    "selector": "#department",
+                    "value": "ISE"
+                },
+                {
+                    "action": "assert_enabled",
+                    "selector": "#registerBtn"
+                },
+                {
+                    "action": "click",
+                    "selector": "#registerBtn"
+                },
+                {
+                    "action": "assert_visible",
+                    "selector": "#message"
+                },
+                {
+                    "action": "assert_text",
+                    "selector": "#message",
+                    "value": "Registration successful"
+                }
+            ],
+            "expected_result": "Registration success message should be displayed"
+        },
+        {
+            "test_case_id": "TC_REG_002",
+            "scenario": "Verify input clearing and keyboard operations",
+            "type": "Positive",
+            "priority": "Medium",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#studentName",
+                    "value": "Test Student"
+                },
+                {
+                    "action": "clear",
+                    "selector": "#studentName"
+                },
+                {
+                    "action": "assert_value",
+                    "selector": "#studentName",
+                    "value": ""
+                },
+                {
+                    "action": "press",
+                    "selector": "#studentName",
+                    "value": "A"
+                },
+                {
+                    "action": "assert_value",
+                    "selector": "#studentName",
+                    "value": "A"
+                }
+            ],
+            "expected_result": "Input should be cleared and keyboard input should work"
+        },
+        {
+            "test_case_id": "TC_REG_003",
+            "scenario": "Verify checkbox selection and deselection",
+            "type": "Positive",
+            "priority": "Medium",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "check",
+                    "selector": "#terms"
+                },
+                {
+                    "action": "assert_checked",
+                    "selector": "#terms"
+                },
+                {
+                    "action": "uncheck",
+                    "selector": "#terms"
+                },
+                {
+                    "action": "assert_unchecked",
+                    "selector": "#terms"
+                }
+            ],
+            "expected_result": "Checkbox should support selection and deselection"
+        },
+        {
+            "test_case_id": "TC_REG_004",
+            "scenario": "Verify initial visibility and disabled state",
+            "type": "Positive",
+            "priority": "Medium",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "assert_hidden",
+                    "selector": "#message"
+                },
+                {
+                    "action": "assert_disabled",
+                    "selector": "#disabledBtn"
+                },
+                {
+                    "action": "assert_visible",
+                    "selector": "#registerBtn"
+                }
+            ],
+            "expected_result": "Initial element states should match requirements"
+        }
+    ]
+}
