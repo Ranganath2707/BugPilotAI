@@ -1,0 +1,75 @@
+{
+    "project_name": "BugPilot AI",
+    "application_name": "Registration Demo",
+    "base_url": "http://127.0.0.1:8000/registration.html",
+    "module": "Failure Analysis Demonstration",
+    "test_cases": [
+        {
+            "test_case_id": "TC_FAIL_001",
+            "scenario": "Intentional age validation assertion failure",
+            "type": "Negative",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#age",
+                    "value": "17"
+                },
+                {
+                    "action": "assert_valid",
+                    "selector": "#age"
+                }
+            ],
+            "expected_result": "Age 17 should be valid (intentionally incorrect expectation)"
+        },
+        {
+            "test_case_id": "TC_FAIL_002",
+            "scenario": "Intentional invalid locator execution error",
+            "type": "Negative",
+            "priority": "Medium",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#nonExistingField",
+                    "value": "Test"
+                },
+                {
+                    "action": "assert_value",
+                    "selector": "#nonExistingField",
+                    "value": "Test"
+                }
+            ],
+            "expected_result": "Demonstrate an automation error using a nonexistent field"
+        },
+        {
+            "test_case_id": "TC_FAIL_003",
+            "scenario": "Verify valid age is accepted",
+            "type": "Positive",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#age",
+                    "value": "25"
+                },
+                {
+                    "action": "assert_valid",
+                    "selector": "#age"
+                }
+            ],
+            "expected_result": "Age 25 should be valid"
+        }
+    ]
+}

@@ -53,3 +53,23 @@ coverage_reports/
 # Human review and approval reports
 reviewed_test_cases/
 approved_test_cases/
+# Generated failure analysis reports
+failure_reports/
+# Generated failure analysis reports
+failure_reports/
+# Generated AI defect reports
+generated_defects/
+# Generated classification reports
+classified_defects/
+# Defect screenshot evidence
+defect_evidence/
+evidence_reports/
+# Local defect database and reports
+database/*.db
+database/*.db-*
+defect_reports/
+# Generated Excel reports
+excel_reports/
+# Generated traceability reports
+rtm_reports/
+pdf_reports/

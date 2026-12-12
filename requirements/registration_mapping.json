@@ -1,0 +1,52 @@
+{
+    "requirements_version": "1.0",
+    "mappings": [
+        {
+            "requirement_id": "REQ_001",
+            "test_case_ids": ["TC_REG_001"]
+        },
+        {
+            "requirement_id": "REQ_002",
+            "test_case_ids": []
+        },
+        {
+            "requirement_id": "REQ_003",
+            "test_case_ids": []
+        },
+        {
+            "requirement_id": "REQ_004",
+            "test_case_ids": [
+                "TC_BVA_001",
+                "TC_BVA_002",
+                "TC_BVA_003",
+                "TC_BVA_004",
+                "TC_BVA_005",
+                "TC_BVA_006"
+            ]
+        },
+        {
+            "requirement_id": "REQ_005",
+            "test_case_ids": ["TC_REG_001"]
+        },
+        {
+            "requirement_id": "REQ_006",
+            "test_case_ids": []
+        },
+        {
+            "requirement_id": "REQ_007",
+            "test_case_ids": ["TC_REG_003"]
+        },
+        {
+            "requirement_id": "REQ_008",
+            "test_case_ids": ["TC_REG_004"]
+        },
+        {
+            "requirement_id": "REQ_009",
+            "test_case_ids": []
+        },
+        {
+            "requirement_id": "REQ_010",
+            "test_case_ids": ["TC_REG_004"]
+        }
+    ]
+}

@@ -218,3 +218,41 @@ were confirmed to exist.
 - Identify forms, buttons, links and input fields.
 - Generate structured website scan results.
 - Verify scanning across different authorized websites.
+## Day 5 – Defect Management and Reporting
+
+**Date:** 12 December 2026
+
+### Development Activities
+
+- Step 46: Failed test result analyzer.
+- Step 47: AI-powered defect report generation.
+- Step 48: Severity and priority classification.
+- Step 49: Screenshot evidence integration.
+- Step 50: Defect management system.
+- Step 51: Excel report generation.
+- Step 52: PDF report generation.
+- Step 53: Requirements Traceability Matrix.
+- Step 54: Integration and regression testing.
+- Step 55: Documentation and version control.
+
+### Technical Skills Used
+
+Python, SQLite, Gemini API, Playwright, Pytest, Pillow, OpenPyXL, ReportLab, Matplotlib, JSON, Git and GitHub.
+
+### Testing Results
+
+- Successfully generated a six-worksheet Excel report.
+- Generated and classified two demonstration issue drafts.
+- Verified rejection of both non-application defect drafts.
+- Generated RTM reports in JSON and Excel formats.
+- Achieved 60% requirement mapping coverage.
+- Achieved 100% execution coverage of nine mapped test cases.
+- Identified four uncovered requirements.
+- Implemented a regression suite with an expected total of 26 tests.
+
+### Pending Verification
+
+- Final regression test count.
+- PDF rendering and embedded screenshots.
+- Positive defect-to-requirement linking.
+- GitHub push confirmation.

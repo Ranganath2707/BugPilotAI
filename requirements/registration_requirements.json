@@ -1,0 +1,78 @@
+{
+    "project_name": "BugPilot AI",
+    "application_name": "Registration Demo",
+    "module": "Registration",
+    "requirements_version": "1.0",
+    "requirements": [
+        {
+            "requirement_id": "REQ_001",
+            "title": "Successful Registration",
+            "description": "The system shall display a registration success message when all mandatory fields contain valid data.",
+            "priority": "High",
+            "type": "Functional"
+        },
+        {
+            "requirement_id": "REQ_002",
+            "title": "Student Name Validation",
+            "description": "The student name shall be mandatory and contain between 3 and 50 characters.",
+            "priority": "High",
+            "type": "Validation"
+        },
+        {
+            "requirement_id": "REQ_003",
+            "title": "Email Validation",
+            "description": "The email field shall be mandatory and accept a valid email format.",
+            "priority": "High",
+            "type": "Validation"
+        },
+        {
+            "requirement_id": "REQ_004",
+            "title": "Age Validation",
+            "description": "The age field shall accept integer values between 18 and 60 inclusive.",
+            "priority": "High",
+            "type": "Validation"
+        },
+        {
+            "requirement_id": "REQ_005",
+            "title": "Department Selection",
+            "description": "The user shall select a valid department from ISE, CSE or ECE.",
+            "priority": "Medium",
+            "type": "Functional"
+        },
+        {
+            "requirement_id": "REQ_006",
+            "title": "Gender Selection",
+            "description": "The user shall select one gender radio button before registration.",
+            "priority": "Medium",
+            "type": "Functional"
+        },
+        {
+            "requirement_id": "REQ_007",
+            "title": "Terms and Conditions",
+            "description": "The user shall accept the terms and conditions before registration.",
+            "priority": "High",
+            "type": "Validation"
+        },
+        {
+            "requirement_id": "REQ_008",
+            "title": "Disabled Button Verification",
+            "description": "The disabled demonstration button shall remain unavailable for interaction.",
+            "priority": "Low",
+            "type": "UI"
+        },
+        {
+            "requirement_id": "REQ_009",
+            "title": "Mandatory Field Validation",
+            "description": "The system shall prevent registration when mandatory fields are incomplete.",
+            "priority": "High",
+            "type": "Validation"
+        },
+        {
+            "requirement_id": "REQ_010",
+            "title": "Initial Message Visibility",
+            "description": "The registration success message shall remain hidden before successful registration.",
+            "priority": "Medium",
+            "type": "UI"
+        }
+    ]
+}
