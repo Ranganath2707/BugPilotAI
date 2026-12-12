@@ -1,4 +1,3 @@
-
 # Python virtual environment
 venv/
 .venv/
@@ -34,29 +33,23 @@ build/
 # Operating system files
 .DS_Store
 Thumbs.db
+
 # Generated execution reports
 reports/
-venv/
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
 
-screenshots/
-reports/
-test-results/
-playwright-report/
-
-.env
-.env.*
-!.env.example
-
-*.log
-node_modules/
-dist/
-build/
-.vscode/
-.DS_Store
-Thumbs.db
 # Generated website scan reports
 scan_results/
+processed_scans/
+
+# AI-generated files
+generated_prompts/
+generated_scenarios/
+generated_test_cases/
+generated_test_data/
+
+# Coverage analysis reports
+coverage_reports/
+
+# Human review and approval reports
+reviewed_test_cases/
+approved_test_cases/

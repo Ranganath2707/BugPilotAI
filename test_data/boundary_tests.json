@@ -1,0 +1,140 @@
+{
+    "project_name": "BugPilot AI",
+    "application_name": "Registration Demo",
+    "base_url": "http://127.0.0.1:8000/registration.html",
+    "module": "Boundary Value Analysis",
+    "test_cases": [
+        {
+            "test_case_id": "TC_BVA_001",
+            "scenario": "Verify age below minimum",
+            "type": "Negative",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#age",
+                    "value": "17"
+                },
+                {
+                    "action": "assert_invalid",
+                    "selector": "#age"
+                }
+            ],
+            "expected_result": "Age 17 should be invalid"
+        },
+        {
+            "test_case_id": "TC_BVA_002",
+            "scenario": "Verify minimum valid age",
+            "type": "Positive",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#age",
+                    "value": "18"
+                },
+                {
+                    "action": "assert_valid",
+                    "selector": "#age"
+                }
+            ],
+            "expected_result": "Age 18 should be valid"
+        },
+        {
+            "test_case_id": "TC_BVA_003",
+            "scenario": "Verify age above minimum",
+            "type": "Positive",
+            "priority": "Medium",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#age",
+                    "value": "19"
+                },
+                {
+                    "action": "assert_valid",
+                    "selector": "#age"
+                }
+            ],
+            "expected_result": "Age 19 should be valid"
+        },
+        {
+            "test_case_id": "TC_BVA_004",
+            "scenario": "Verify age below maximum",
+            "type": "Positive",
+            "priority": "Medium",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#age",
+                    "value": "59"
+                },
+                {
+                    "action": "assert_valid",
+                    "selector": "#age"
+                }
+            ],
+            "expected_result": "Age 59 should be valid"
+        },
+        {
+            "test_case_id": "TC_BVA_005",
+            "scenario": "Verify maximum valid age",
+            "type": "Positive",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#age",
+                    "value": "60"
+                },
+                {
+                    "action": "assert_valid",
+                    "selector": "#age"
+                }
+            ],
+            "expected_result": "Age 60 should be valid"
+        },
+        {
+            "test_case_id": "TC_BVA_006",
+            "scenario": "Verify age above maximum",
+            "type": "Negative",
+            "priority": "High",
+            "steps": [
+                {
+                    "action": "navigate",
+                    "url": "http://127.0.0.1:8000/registration.html"
+                },
+                {
+                    "action": "fill",
+                    "selector": "#age",
+                    "value": "61"
+                },
+                {
+                    "action": "assert_invalid",
+                    "selector": "#age"
+                }
+            ],
+            "expected_result": "Age 61 should be invalid"
+        }
+    ]
+}

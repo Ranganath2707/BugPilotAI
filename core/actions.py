@@ -121,3 +121,30 @@ class BrowserActions:
         )
 
         self.page.screenshot(path=path)
+    def assert_valid(self, selector):
+
+        element = self.page.locator(selector)
+
+        element.wait_for(state="attached")
+
+        result = element.evaluate(
+            "(el) => el.willValidate && el.validity.valid"
+        )
+
+        assert result is True, (
+            f"Expected a valid input: {selector}"
+        )
+
+    def assert_invalid(self, selector):
+
+        element = self.page.locator(selector)
+
+        element.wait_for(state="attached")
+
+        result = element.evaluate(
+            "(el) => el.willValidate && !el.validity.valid"
+        )
+
+        assert result is True, (
+            f"Expected an invalid input: {selector}"
+        )

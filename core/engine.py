@@ -6,6 +6,7 @@ from core.browser_manager import BrowserManager
 from core.actions import BrowserActions
 from pathlib import Path
 from datetime import datetime
+from core.approval_gate import ApprovalGate
 
 class TestExecutionEngine:
 
@@ -44,6 +45,10 @@ class TestExecutionEngine:
 
         "assert_checked": ("selector",),
 
+        "assert_valid": ("selector",),
+
+        "assert_invalid": ("selector",),
+
         "assert_unchecked": ("selector",)
     }
 
@@ -65,6 +70,10 @@ class TestExecutionEngine:
         with open(file_path, "r", encoding="utf-8") as file:
 
             data = json.load(file)
+
+        approval_gate = ApprovalGate()
+
+        approval_gate.validate(data)
 
         self.validate_test_cases(data)
 
@@ -248,6 +257,11 @@ class TestExecutionEngine:
             actions.assert_unchecked(
                 step["selector"]
             )
+        elif action == "assert_valid":
+            actions.assert_valid(step["selector"])
+
+        elif action == "assert_invalid":
+            actions.assert_invalid(step["selector"])
 
         else:
 

@@ -342,3 +342,29 @@ The execution count includes overlapping test scenarios.
 - Automated defect report generation
 - Excel and PDF documentation
 - Web dashboard and database integration
+## AI-Powered Software Testing
+
+BugPilot AI uses Google Gemini and Playwright to transform website information into structured software testing scenarios and executable test cases.
+
+### AI Features
+
+- Intelligent website scan preprocessing
+- AI-powered test scenario generation
+- Automated test case generation
+- Positive and negative testing
+- Boundary Value Analysis (BVA)
+- Equivalence Partitioning (EP)
+- Intelligent test data generation
+- Scenario coverage analysis
+- Human-in-the-loop approval
+- Controlled browser automation
+- Screenshot evidence collection
+- JSON and CSV execution reports
+
+### Testing Workflow
+
+Website Scanning → Scan Preprocessing → AI Scenario Generation → Intelligent Test Data Generation → AI Test Case Generation → Coverage Analysis → Human Review → Approval Gate → Playwright Execution → Reports and Evidence
+
+### Responsible AI Execution
+
+AI-generated test cases must be reviewed and approved by a human tester before execution. The current prototype restricts AI-generated execution to the authorized local registration demo.
