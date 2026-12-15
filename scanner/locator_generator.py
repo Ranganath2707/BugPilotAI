@@ -138,3 +138,4 @@ class LocatorGenerator:
             "locator_valid": False,
             "alternative_locators": []
         }
+

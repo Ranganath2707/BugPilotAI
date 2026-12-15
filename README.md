@@ -420,3 +420,60 @@ AI-generated test cases must be reviewed and approved by a human tester before e
 - User authentication and authorization.
 - End-to-end platform integration.
 - Deployment.
+## Day 6 – FastAPI Backend Integration
+
+BugPilot AI provides a REST API backend using FastAPI, enabling integration between the automation engine, generative AI modules, defect management system, reporting engines and future React frontend.
+
+### Implemented API Modules
+
+- Website scanning and element extraction
+- AI-powered test scenario generation
+- Automated test case and test data generation
+- Test coverage analysis
+- Human review and approval
+- Test case correction
+- Automated test execution
+- Failure analysis and defect generation
+- Defect classification and evidence management
+- Defect lifecycle management and audit history
+- Excel and PDF report generation
+- Requirements Traceability Matrix (RTM)
+- Secure filename validation for report downloads
+
+### Backend Technologies
+
+- FastAPI
+- Uvicorn
+- Pydantic
+- SQLite
+- Pytest
+- HTTPX
+- Swagger UI
+
+### Start the Backend
+
+```bash
+python -m uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8001
+```
+
+### API Documentation
+
+- Swagger UI: http://127.0.0.1:8001/docs
+- ReDoc: http://127.0.0.1:8001/redoc
+- OpenAPI: http://127.0.0.1:8001/openapi.json
+
+### Automated API Testing
+
+```bash
+python -m pytest tests/test_api.py -v
+```
+
+The API test suite contains 21 smoke and validation tests covering request validation, error handling, defect retrieval and report download restrictions.
+
+### Current Limitations
+
+- PostgreSQL integration is planned.
+- Authentication and role-based authorization are pending.
+- RTM generation currently supports registration demo requirements.
+- Complete positive workflow testing is pending verification.
+- The platform is intended for authorized testing environments.
