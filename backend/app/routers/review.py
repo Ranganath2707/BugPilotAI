@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import APIRouter, HTTPException
+from sqlalchemy.exc import SQLAlchemyError
 
 from backend.app.schemas.review import (
     ReviewRequest,
@@ -54,7 +55,7 @@ def get_test_cases(generation_id: str):
 
     except Exception:
 
-        logger.error("Test case retrieval failed.")
+        logger.exception("Test case retrieval failed.")
 
         raise HTTPException(
             status_code=500,
@@ -76,7 +77,8 @@ def submit_review(request: ReviewRequest):
             decisions=[
                 item.model_dump()
                 for item in request.decisions
-            ]
+            ],
+            project_id=request.project_id
         )
 
         return {
@@ -92,16 +94,27 @@ def submit_review(request: ReviewRequest):
             detail="Test case report not found."
         )
 
-    except ValueError:
+    except ValueError as error:
 
         raise HTTPException(
             status_code=400,
-            detail="Invalid review request."
+            detail=str(error)
+        )
+
+    except SQLAlchemyError:
+
+        logger.exception(
+            "PostgreSQL review synchronization failed."
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database synchronization unavailable."
         )
 
     except Exception:
 
-        logger.error("Review submission failed.")
+        logger.exception("Review submission failed.")
 
         raise HTTPException(
             status_code=500,
@@ -143,7 +156,7 @@ def export_approved_cases(request: ExportApprovedRequest):
 
     except Exception:
 
-        logger.error("Approved case export failed.")
+        logger.exception("Approved case export failed.")
 
         raise HTTPException(
             status_code=500,

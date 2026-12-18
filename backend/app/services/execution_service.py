@@ -9,6 +9,9 @@ from pathlib import Path
 
 from core.engine import TestExecutionEngine
 from core.approval_gate import ApprovalGate
+from database.repositories.execution_repository import (
+    ExecutionRepository
+)
 
 
 execution_lock = threading.Lock()
@@ -20,6 +23,7 @@ class ExecutionService:
 
         self.approved_dir = Path("approved_test_cases")
         self.report_dir = Path("reports")
+        self.execution_repository = ExecutionRepository()
 
         self.report_dir.mkdir(
             parents=True,
@@ -207,7 +211,12 @@ class ExecutionService:
 
         return report
 
-    def execute_tests(self, review_id, headless=True):
+    def execute_tests(
+        self,
+        review_id,
+        headless=True,
+        project_id=None
+    ):
 
         if not execution_lock.acquire(blocking=False):
             raise RuntimeError(
@@ -219,6 +228,14 @@ class ExecutionService:
             file_path, approved_report = (
                 self.get_approved_report(review_id)
             )
+
+            # Validate current PostgreSQL approval.
+            if project_id is not None:
+
+                self.execution_repository.validate_approved_execution(
+                    project_id=project_id,
+                    approved_report=approved_report
+                )
 
             execution_id = (
                 "EXEC_" + uuid.uuid4().hex.upper()
@@ -234,6 +251,7 @@ class ExecutionService:
 
             report = {
                 "project_name": "BugPilot AI",
+                "project_id": project_id,
                 "execution_id": execution_id,
                 "execution_date": (
                     datetime.now().astimezone().isoformat()
@@ -254,7 +272,37 @@ class ExecutionService:
                 "test_results": results
             }
 
+            # Preserve execution reports before DB insertion.
             report = self.save_reports(report)
+
+            database_result = {
+                "status": "NOT_REQUESTED"
+            }
+
+            if project_id is not None:
+
+                database_result = (
+                    self.execution_repository.import_execution(
+                        project_id=project_id,
+                        report=report
+                    )
+                )
+
+            report["database"] = database_result
+
+            # Update JSON with database storage status.
+            with open(
+                report["json_report"],
+                "w",
+                encoding="utf-8"
+            ) as file:
+
+                json.dump(
+                    report,
+                    file,
+                    indent=4,
+                    ensure_ascii=False
+                )
 
             return {
                 "success": True,

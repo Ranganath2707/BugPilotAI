@@ -10,6 +10,12 @@ class PreprocessRequest(BaseModel):
 
 class ScenarioRequest(PreprocessRequest):
 
+    project_id: int | None = Field(
+        default=None,
+        gt=0,
+        description="Project ID for PostgreSQL storage."
+    )
+
     requirements: str = Field(
         default="",
         max_length=10000

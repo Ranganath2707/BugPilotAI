@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import APIRouter, HTTPException
+from sqlalchemy.exc import SQLAlchemyError
 
 from backend.app.schemas.scanner import (
     ScanRequest,
@@ -33,7 +34,8 @@ def scan_website(request: ScanRequest):
 
         return service.scan_website(
             url=str(request.url),
-            headless=request.headless
+            headless=request.headless,
+            project_id=request.project_id
         )
 
     except ValueError as error:
@@ -41,6 +43,17 @@ def scan_website(request: ScanRequest):
         raise HTTPException(
             status_code=400,
             detail=str(error)
+        ) from error
+
+    except SQLAlchemyError as error:
+
+        logger.exception(
+            "PostgreSQL scan storage failed"
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL scan storage unavailable."
         ) from error
 
     except Exception as error:

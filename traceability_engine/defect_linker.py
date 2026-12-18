@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-from defect_engine.defect_repository import DefectRepository
+from database.repositories.defect_adapter import DefectAdapter as DefectRepository
 
 
 class DefectLinker:
@@ -10,7 +10,6 @@ class DefectLinker:
 
         self.repository = DefectRepository()
 
-        self.repository.db.initialize_database()
 
     @staticmethod
     def normalize_path(value):

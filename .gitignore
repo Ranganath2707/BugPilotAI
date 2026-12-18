@@ -73,3 +73,26 @@ excel_reports/
 # Generated traceability reports
 rtm_reports/
 pdf_reports/
+
+# Database backups
+*.backup
+*.bak
+# Database backups
+*.backup
+*.bak
+*.db
+*.db-*
+
+# Temporary development scripts
+cleanup_defect_repository.py
+integrate_defect_api.py
+integrate_postgres_reports.py
+
+# Temporary source exports
+defect_api_source.txt
+defect_source.txt
+manage_defects_source.txt
+postgres_defect_source.txt
+postgres_test_source.txt
+reporting_source.txt
+sqlite_dependencies.txt

@@ -477,3 +477,74 @@ The API test suite contains 21 smoke and validation tests covering request valid
 - RTM generation currently supports registration demo requirements.
 - Complete positive workflow testing is pending verification.
 - The platform is intended for authorized testing environments.
+## Day 7 – PostgreSQL Integration and Database Management
+
+### Implemented Features
+
+- PostgreSQL database integration using SQLAlchemy and Psycopg.
+- Relational database architecture with nine application tables.
+- Migration of existing SQLite defect records to PostgreSQL.
+- Project creation, management and archival.
+- Database-driven dashboard statistics.
+- Website scan, test scenario and test case persistence.
+- Human approval workflow synchronization.
+- Automated test execution result storage.
+- Defect lifecycle management and audit history.
+- Screenshot evidence management.
+- PostgreSQL integration with FastAPI endpoints.
+- Excel, PDF and requirement traceability report integration.
+- Database schema version control using Alembic.
+- Dedicated PostgreSQL testing database.
+
+### Database Architecture
+
+| Table | Purpose |
+|---|---|
+| projects | Project management |
+| website_scans | Website scanning results |
+| test_scenarios | AI-generated test scenarios |
+| test_cases | Test cases and approval details |
+| test_executions | Execution summaries |
+| execution_results | Individual test results |
+| defects | Defect management |
+| defect_history | Defect lifecycle audit trail |
+| evidence | Screenshot evidence metadata |
+
+### Database Setup
+
+1. Install PostgreSQL and pgAdmin 4.
+2. Create the application database and database user.
+3. Configure the private `.env` file using `.env.example`.
+4. For a new, empty application database, initialize the schema using:
+
+```bash
+python -m alembic upgrade head
+```
+
+5. Verify database connectivity:
+
+```bash
+python check_database_connection.py
+```
+
+Existing databases require schema verification and a backup before establishing an Alembic baseline.
+
+### Security
+
+- Credentials are stored in a private environment file.
+- Database backups and sensitive configuration files are excluded from Git.
+- AI-generated test cases require human approval.
+- Potential defects require human verification.
+- PostgreSQL integration tests use a separate testing database.
+
+### Current Limitations
+
+- Production authentication and authorization are pending.
+- Automatic AI persistence requires further end-to-end verification.
+- Project-specific report isolation requires improvement.
+- JSON and database persistence are not fully transactional.
+- Full regression verification is pending.
+
+### Next Phase
+
+Day 8 focuses on React frontend development and building an interactive dashboard connected to the FastAPI backend.

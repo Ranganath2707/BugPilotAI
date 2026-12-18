@@ -14,6 +14,12 @@ ALLOWED_SCAN_URLS = {
 
 class ScanRequest(BaseModel):
 
+    project_id: int | None = Field(
+        default=None,
+        gt=0,
+        description="Project ID for PostgreSQL storage."
+    )
+
     url: HttpUrl
 
     headless: bool = True
@@ -55,19 +61,12 @@ class ScanRequest(BaseModel):
 class ScanSummary(BaseModel):
 
     total_elements: int = 0
-
     valid_locators: int = 0
-
     invalid_locators: int = 0
-
     visible_elements: int = 0
-
     enabled_elements: int = 0
-
     required_fields: int = 0
-
     total_forms: int = 0
-
     locator_coverage_percentage: float = 0.0
 
 
@@ -86,3 +85,7 @@ class ScanResponse(BaseModel):
     summary: ScanSummary
 
     report_file: str
+
+    project_id: int | None = None
+
+    database_status: str = "NOT_REQUESTED"

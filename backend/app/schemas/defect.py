@@ -57,6 +57,8 @@ class EvidenceRequest(BaseModel):
 
 class DefectImportRequest(BaseModel):
 
+    project_id: int = Field(gt=0)
+
     evidence_report_id: str = Field(
         pattern=r"^EVR_[A-F0-9]{32}$"
     )

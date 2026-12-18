@@ -6,6 +6,10 @@ from copy import deepcopy
 from datetime import datetime
 from uuid import uuid4
 
+from database.repositories.approval_repository import (
+    ApprovalRepository
+)
+
 
 class ReviewService:
 
@@ -17,6 +21,8 @@ class ReviewService:
 
         self.reviewed_dir.mkdir(parents=True, exist_ok=True)
         self.approved_dir.mkdir(parents=True, exist_ok=True)
+
+        self.approval_repository = ApprovalRepository()
 
     def current_time(self):
 
@@ -53,7 +59,13 @@ class ReviewService:
 
         return report
 
-    def submit_review(self, generation_id, reviewer, decisions):
+    def submit_review(
+        self,
+        generation_id,
+        reviewer,
+        decisions,
+        project_id=None
+    ):
 
         original = self.get_test_cases(generation_id)
 
@@ -66,6 +78,11 @@ class ReviewService:
             for item in decisions
         }
 
+        if len(decision_map) != len(decisions):
+            raise ValueError(
+                "Duplicate test case decisions."
+            )
+
         known_ids = {
             case["test_case_id"]
             for case in test_cases
@@ -74,6 +91,15 @@ class ReviewService:
         if not set(decision_map).issubset(known_ids):
             raise ValueError("Unknown test case ID.")
 
+        # Require complete decisions for database reviews.
+        if project_id is not None:
+
+            if set(decision_map) != known_ids:
+                raise ValueError(
+                    "Database-backed reviews require "
+                    "a decision for every test case."
+                )
+
         reviewed_at = self.current_time()
 
         for case in test_cases:
@@ -81,6 +107,10 @@ class ReviewService:
             case_id = case["test_case_id"]
 
             case["approval_status"] = "PENDING"
+
+            case.pop("reviewed_by", None)
+            case.pop("review_comments", None)
+            case.pop("reviewed_at", None)
 
             if case_id in decision_map:
 
@@ -140,6 +170,28 @@ class ReviewService:
                 for case in test_cases
             )
         }
+
+        # PostgreSQL approval synchronization.
+        database_result = {
+            "status": "NOT_REQUESTED"
+        }
+
+        if project_id is not None:
+
+            summary = (
+                self.approval_repository.synchronize_review(
+                    review_report=report,
+                    project_id=project_id
+                )
+            )
+
+            database_result = {
+                "status": "SYNCHRONIZED",
+                "project_id": project_id,
+                **summary
+            }
+
+        report["database"] = database_result
 
         path = (
             self.reviewed_dir

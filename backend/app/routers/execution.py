@@ -1,8 +1,13 @@
+
+import logging
+
 from fastapi import APIRouter, HTTPException
-from backend.app.schemas.execution import ExecutionImportRequest
+from sqlalchemy.exc import SQLAlchemyError
+
 from backend.app.schemas.execution import (
     ExecutionRequest,
-    ExecutionResponse
+    ExecutionResponse,
+    ExecutionImportRequest
 )
 
 from backend.app.services.execution_service import (
@@ -10,11 +15,18 @@ from backend.app.services.execution_service import (
 )
 
 
+logger = logging.getLogger(__name__)
+
+
 router = APIRouter(
     prefix="/execution",
     tags=["Automated Test Execution"]
 )
 
+
+# ----------------------------------------
+# Execute approved test cases
+# ----------------------------------------
 
 @router.post(
     "/run",
@@ -28,34 +40,54 @@ def execute_tests(request: ExecutionRequest):
 
         return service.execute_tests(
             review_id=request.review_id,
-            headless=request.headless
+            headless=request.headless,
+            project_id=request.project_id
         )
 
     except FileNotFoundError:
+
         raise HTTPException(
             status_code=404,
             detail="Approved report not found."
         )
 
     except PermissionError as error:
+
         raise HTTPException(
             status_code=403,
             detail=str(error)
         )
 
     except ValueError as error:
+
         raise HTTPException(
             status_code=400,
             detail=str(error)
         )
 
+    except SQLAlchemyError:
+
+        logger.exception(
+            "PostgreSQL execution operation failed."
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database operation failed. "
+                   "Check existing execution reports "
+                   "before retrying."
+        )
+
     except RuntimeError as error:
 
         if str(error) == "Another execution is already running.":
+
             raise HTTPException(
                 status_code=409,
                 detail=str(error)
             )
+
+        logger.exception("Execution runtime error.")
 
         raise HTTPException(
             status_code=500,
@@ -63,11 +95,18 @@ def execute_tests(request: ExecutionRequest):
         )
 
     except Exception:
+
+        logger.exception("Test execution failed.")
+
         raise HTTPException(
             status_code=500,
             detail="Test execution failed."
         )
 
+
+# ----------------------------------------
+# List execution reports
+# ----------------------------------------
 
 @router.get(
     "/reports",
@@ -80,11 +119,20 @@ def list_execution_reports():
         return ExecutionService().list_reports()
 
     except Exception:
+
+        logger.exception(
+            "Unable to retrieve execution reports."
+        )
+
         raise HTTPException(
             status_code=500,
             detail="Unable to retrieve reports."
         )
 
+
+# ----------------------------------------
+# Retrieve individual execution report
+# ----------------------------------------
 
 @router.get(
     "/reports/{execution_id}",
@@ -99,22 +147,35 @@ def get_execution_report(execution_id: str):
         )
 
     except FileNotFoundError:
+
         raise HTTPException(
             status_code=404,
             detail="Execution report not found."
         )
 
     except ValueError as error:
+
         raise HTTPException(
             status_code=400,
             detail=str(error)
         )
 
     except Exception:
+
+        logger.exception(
+            "Unable to retrieve execution report."
+        )
+
         raise HTTPException(
             status_code=500,
             detail="Unable to retrieve report."
         )
+
+
+# ----------------------------------------
+# Import CLI execution report
+# ----------------------------------------
+
 @router.post(
     "/import",
     response_model=ExecutionResponse
@@ -130,24 +191,32 @@ def import_execution_report(
         )
 
     except FileNotFoundError:
+
         raise HTTPException(
             status_code=404,
             detail="CLI execution report not found."
         )
 
     except PermissionError as error:
+
         raise HTTPException(
             status_code=403,
             detail=str(error)
         )
 
     except ValueError as error:
+
         raise HTTPException(
             status_code=400,
             detail=str(error)
         )
 
     except Exception:
+
+        logger.exception(
+            "Unable to import CLI execution report."
+        )
+
         raise HTTPException(
             status_code=500,
             detail="Unable to import execution report."

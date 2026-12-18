@@ -1,5 +1,4 @@
 from fastapi import FastAPI
-from backend.app.routers import report
 
 from backend.app.config.settings import settings
 
@@ -11,7 +10,10 @@ from backend.app.routers import (
     review,
     correction,
     execution,
-    defect
+    defect,
+    report,
+    project,
+    dashboard
 )
 
 
@@ -20,14 +22,20 @@ app = FastAPI(
     description=settings.APP_DESCRIPTION,
     version=settings.APP_VERSION
 )
-app.include_router(
-    report.router,
-    prefix=settings.API_PREFIX
-)
 
 
 app.include_router(
     health.router,
+    prefix=settings.API_PREFIX
+)
+
+app.include_router(
+    project.router,
+    prefix=settings.API_PREFIX
+)
+
+app.include_router(
+    dashboard.router,
     prefix=settings.API_PREFIX
 )
 
@@ -63,6 +71,11 @@ app.include_router(
 
 app.include_router(
     defect.router,
+    prefix=settings.API_PREFIX
+)
+
+app.include_router(
+    report.router,
     prefix=settings.API_PREFIX
 )
 

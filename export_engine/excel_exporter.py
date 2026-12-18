@@ -9,7 +9,7 @@ from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.formatting.rule import CellIsRule
 
 from export_engine.excel_styles import ExcelStyles
-from defect_engine.defect_repository import DefectRepository
+from database.repositories.defect_adapter import DefectAdapter as DefectRepository
 
 
 class ExcelExporter:
@@ -24,7 +24,6 @@ class ExcelExporter:
         )
 
         self.repository = DefectRepository()
-        self.repository.db.initialize_database()
 
     @staticmethod
     def load_json(file_path):

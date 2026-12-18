@@ -1,5 +1,7 @@
 import json
+
 from pathlib import Path
+
 from ai_engine.test_data_generator import TestDataGenerator
 from ai_engine.scan_preprocessor import ScanPreprocessor
 from ai_engine.scenario_generator import ScenarioGenerator
@@ -7,13 +9,18 @@ from ai_engine.test_case_generator import TestCaseGenerator
 
 from backend.app.services.scanner_service import ScannerService
 
+from database.repositories.ai_repository import AIRepository
+
 
 class AIService:
 
     def __init__(self):
 
         self.scanner_service = ScannerService()
+
         self.preprocessor = ScanPreprocessor()
+
+        self.repository = AIRepository()
 
     def preprocess_scan(self, scan_id):
 
@@ -36,7 +43,8 @@ class AIService:
         scan_id,
         requirements="",
         max_scenarios=15,
-        allow_ai=False
+        allow_ai=False,
+        project_id=None
     ):
 
         if not allow_ai:
@@ -44,9 +52,20 @@ class AIService:
                 "AI generation permission is required."
             )
 
-        website_context = self.preprocess_scan(
+        scan_report = self.scanner_service.get_report(
             scan_id
-        )["data"]
+        )
+
+        if project_id is not None:
+
+            self.repository.validate_project_scan(
+                project_id,
+                scan_report
+            )
+
+        website_context = self.preprocessor.preprocess(
+            scan_report
+        )
 
         generator = ScenarioGenerator()
 
@@ -60,12 +79,25 @@ class AIService:
 
         generator.save_scenarios(result)
 
+        database_result = {
+            "status": "NOT_REQUESTED"
+        }
+
+        if project_id is not None:
+
+            database_result = self.repository.save_scenarios(
+                project_id=project_id,
+                scan_report=scan_report,
+                scenario_report=result
+            )
+
         return {
             "success": True,
             "message": "AI test scenarios generated successfully.",
             "data": {
                 **result,
-                "summary": summary
+                "summary": summary,
+                "database": database_result
             }
         }
 
@@ -77,7 +109,8 @@ class AIService:
         max_cases=10,
         extra_locators=None,
         test_data_generation_id=None,
-        allow_ai=False
+        allow_ai=False,
+        project_id=None
     ):
 
         if not allow_ai:
@@ -85,9 +118,20 @@ class AIService:
                 "AI generation permission is required."
             )
 
-        context = self.preprocess_scan(
+        scan_report = self.scanner_service.get_report(
             scan_id
-        )["data"]
+        )
+
+        if project_id is not None:
+
+            self.repository.validate_project_scan(
+                project_id,
+                scan_report
+            )
+
+        context = self.preprocessor.preprocess(
+            scan_report
+        )
 
         scenario_file = (
             Path("generated_scenarios")
@@ -106,6 +150,12 @@ class AIService:
 
             raise ValueError(
                 "Scenario report does not match the scan."
+            )
+
+        if scenario_data["generation_id"] != scenario_generation_id:
+
+            raise ValueError(
+                "Scenario generation ID mismatch."
             )
 
         boundary_test_data = None
@@ -146,14 +196,29 @@ class AIService:
 
         generator.save_test_cases(result)
 
+        database_result = {
+            "status": "NOT_REQUESTED"
+        }
+
+        if project_id is not None:
+
+            database_result = self.repository.save_test_cases(
+                project_id=project_id,
+                scan_report=scan_report,
+                scenario_report=scenario_data,
+                case_report=result
+            )
+
         return {
             "success": True,
             "message": "AI test cases generated successfully.",
             "data": {
                 **result,
-                "summary": summary
+                "summary": summary,
+                "database": database_result
             }
         }
+
     def generate_test_data(self, scan_id):
 
         context = self.preprocess_scan(

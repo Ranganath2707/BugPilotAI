@@ -1,6 +1,7 @@
 import logging
 
 from fastapi import APIRouter, HTTPException
+from sqlalchemy.exc import SQLAlchemyError
 
 from backend.app.schemas.ai import (
     PreprocessRequest,
@@ -70,7 +71,8 @@ def generate_scenarios(request: ScenarioRequest):
             scan_id=request.scan_id,
             requirements=request.requirements,
             max_scenarios=request.max_scenarios,
-            allow_ai=request.allow_ai
+            allow_ai=request.allow_ai,
+            project_id=request.project_id
         )
 
     except FileNotFoundError:
@@ -80,16 +82,27 @@ def generate_scenarios(request: ScenarioRequest):
             detail="Scan report not found."
         )
 
-    except ValueError:
+    except ValueError as error:
 
         raise HTTPException(
             status_code=400,
-            detail="Invalid scenario generation data."
+            detail=str(error)
+        ) from error
+
+    except SQLAlchemyError as error:
+
+        logger.exception(
+            "PostgreSQL scenario storage failed."
         )
+
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL scenario storage unavailable."
+        ) from error
 
     except Exception:
 
-        logger.error("AI scenario generation failed.")
+        logger.exception("AI scenario generation failed.")
 
         raise HTTPException(
             status_code=500,
@@ -112,7 +125,8 @@ def generate_test_cases(request: TestCaseRequest):
             max_cases=request.max_cases,
             extra_locators=request.extra_locators,
             test_data_generation_id=request.test_data_generation_id,
-            allow_ai=request.allow_ai
+            allow_ai=request.allow_ai,
+            project_id=request.project_id
         )
 
     except FileNotFoundError:
@@ -122,12 +136,23 @@ def generate_test_cases(request: TestCaseRequest):
             detail="Required report not found."
         )
 
-    except ValueError:
+    except ValueError as error:
 
         raise HTTPException(
             status_code=400,
-            detail="Invalid test case generation data."
+            detail=str(error)
+        ) from error
+
+    except SQLAlchemyError as error:
+
+        logger.exception(
+            "PostgreSQL test case storage failed."
         )
+
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL test case storage unavailable."
+        ) from error
 
     except Exception:
 

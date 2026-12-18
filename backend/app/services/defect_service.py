@@ -3,7 +3,7 @@ import re
 from defect_engine.defect_generator import DefectGenerator
 from defect_engine.severity_classifier import SeverityClassifier
 from defect_engine.evidence_manager import EvidenceManager
-from defect_engine.defect_manager import DefectManager
+from database.repositories.defect_adapter import DefectAdapter
 
 
 from pathlib import Path
@@ -406,7 +406,7 @@ class DefectService:
                 "report_file": str(report_path)
             }
         }
-    def import_defects(self, evidence_report_id):
+    def import_defects(self, evidence_report_id, project_id):
 
         evidence_response = self.get_evidence_report(
             evidence_report_id
@@ -419,19 +419,24 @@ class DefectService:
                 "No defects available for database import."
             )
 
-        manager = DefectManager()
-
-        evidence_file = evidence_report["report_file"]
+        manager = DefectAdapter()
 
         result = manager.import_report(
-            evidence_file
+            project_id=project_id,
+            report=evidence_report
         )
 
         return {
-            "success": True,
-            "message": "Defect database import completed.",
+            "success": result["errors"] == 0,
+            "message": (
+                "PostgreSQL defect import completed."
+                if result["errors"] == 0
+                else "Defect import completed with errors."
+            ),
             "data": {
                 "evidence_report_id": evidence_report_id,
+                "database": "PostgreSQL",
+                "project_id": project_id,
                 "import_result": result
             }
         }
@@ -441,22 +446,25 @@ class DefectService:
         status=None,
         severity=None,
         priority=None,
-        search=None
+        search=None,
+        project_id=None
     ):
 
-        manager = DefectManager()
+        manager = DefectAdapter()
 
         defects = manager.list_defects(
             status=status,
             severity=severity,
             priority=priority,
-            search=search
+            search=search,
+            project_id=project_id
         )
 
         return {
             "success": True,
             "message": "Defects retrieved successfully.",
             "data": {
+                "database": "PostgreSQL",
                 "total_defects": len(defects),
                 "defects": defects
             }
@@ -469,7 +477,7 @@ class DefectService:
         ):
             raise ValueError("Invalid defect ID.")
 
-        manager = DefectManager()
+        manager = DefectAdapter()
 
         try:
 
@@ -508,7 +516,7 @@ class DefectService:
 
         self.get_defect_details(defect_id)
 
-        manager = DefectManager()
+        manager = DefectAdapter()
 
         result = manager.review_defect(
             defect_id,
@@ -537,7 +545,7 @@ class DefectService:
 
         self.get_defect_details(defect_id)
 
-        manager = DefectManager()
+        manager = DefectAdapter()
 
         result = manager.assign_defect(
             defect_id,
@@ -566,7 +574,7 @@ class DefectService:
 
         self.get_defect_details(defect_id)
 
-        manager = DefectManager()
+        manager = DefectAdapter()
 
         result = manager.update_status(
             defect_id,
@@ -590,7 +598,7 @@ class DefectService:
 
         self.get_defect_details(defect_id)
 
-        manager = DefectManager()
+        manager = DefectAdapter()
 
         history = manager.get_history(defect_id)
 
@@ -604,11 +612,13 @@ class DefectService:
             }
         }
 
-    def get_defect_statistics(self):
+    def get_defect_statistics(self, project_id=None):
 
-        manager = DefectManager()
+        manager = DefectAdapter()
 
-        statistics = manager.get_statistics()
+        statistics = manager.get_statistics(
+            project_id=project_id
+        )
 
         return {
             "success": True,

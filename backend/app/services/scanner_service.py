@@ -8,6 +8,10 @@ from scanner.scan_reporter import ScanReporter
 
 from backend.app.schemas.scanner import ALLOWED_SCAN_URLS
 
+from database.repositories.scan_repository import (
+    ScanRepository
+)
+
 
 class ScannerService:
 
@@ -19,12 +23,26 @@ class ScannerService:
             output_dir=self.report_dir
         )
 
-    def scan_website(self, url, headless=True):
+        self.repository = ScanRepository()
+
+    def scan_website(
+        self,
+        url,
+        headless=True,
+        project_id=None
+    ):
 
         if url not in ALLOWED_SCAN_URLS:
 
             raise ValueError(
                 "Website is not approved for scanning."
+            )
+
+        if project_id is not None:
+
+            self.repository.validate_scan_project(
+                project_id,
+                url
             )
 
         scanner = WebsiteScanner(
@@ -39,9 +57,31 @@ class ScannerService:
                 "Website redirected to an unsupported URL."
             )
 
+        if project_id is not None:
+
+            self.repository.validate_scan_project(
+                project_id,
+                result["current_url"]
+            )
+
         saved_report = self.reporter.save_report(
             result
         )
+
+        database_status = "NOT_REQUESTED"
+
+        if project_id is not None:
+
+            scan_report = self.load_report(
+                saved_report["report_path"]
+            )
+
+            database_result = self.repository.save_scan(
+                project_id=project_id,
+                scan_report=scan_report
+            )
+
+            database_status = database_result["status"]
 
         return {
             "success": True,
@@ -50,7 +90,9 @@ class ScannerService:
             "website_url": result["current_url"],
             "page_title": result["page_title"],
             "summary": saved_report["summary"],
-            "report_file": saved_report["report_path"]
+            "report_file": saved_report["report_path"],
+            "project_id": project_id,
+            "database_status": database_status
         }
 
     def load_report(self, file_path):

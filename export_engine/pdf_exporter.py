@@ -23,7 +23,7 @@ from reportlab.platypus import (
 )
 
 from export_engine.pdf_styles import PDFStyles
-from defect_engine.defect_repository import DefectRepository
+from database.repositories.defect_adapter import DefectAdapter as DefectRepository
 
 
 class PDFExporter:
@@ -40,7 +40,6 @@ class PDFExporter:
         self.styles = PDFStyles.get_styles()
 
         self.repository = DefectRepository()
-        self.repository.db.initialize_database()
 
     @staticmethod
     def load_json(file_path):

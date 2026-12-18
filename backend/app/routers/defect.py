@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException, Query
+from sqlalchemy.exc import SQLAlchemyError
 
 from backend.app.schemas.defect import (
     FailureAnalysisRequest,
@@ -283,7 +284,8 @@ def import_defects(request: DefectImportRequest):
 
     try:
         return DefectService().import_defects(
-            evidence_report_id=request.evidence_report_id
+            evidence_report_id=request.evidence_report_id,
+            project_id=request.project_id
         )
 
     except FileNotFoundError as error:
@@ -298,6 +300,12 @@ def import_defects(request: DefectImportRequest):
             detail=str(error)
         )
 
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL database unavailable."
+        )
+
     except Exception:
         raise HTTPException(
             status_code=500,
@@ -310,7 +318,8 @@ def list_defects(
     status: str | None = Query(default=None),
     severity: str | None = Query(default=None),
     priority: str | None = Query(default=None),
-    search: str | None = Query(default=None)
+    search: str | None = Query(default=None),
+    project_id: int | None = Query(default=None, gt=0)
 ):
 
     try:
@@ -318,7 +327,14 @@ def list_defects(
             status=status,
             severity=severity,
             priority=priority,
-            search=search
+            search=search,
+            project_id=project_id
+        )
+
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL database unavailable."
         )
 
     except Exception:
@@ -333,10 +349,20 @@ def list_defects(
 # -----------------------------------------
 
 @router.get("/stats", response_model=DefectResponse)
-def get_defect_statistics():
+def get_defect_statistics(
+    project_id: int | None = Query(default=None, gt=0)
+):
 
     try:
-        return DefectService().get_defect_statistics()
+        return DefectService().get_defect_statistics(
+            project_id=project_id
+        )
+
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL database unavailable."
+        )
 
     except Exception:
         raise HTTPException(
@@ -367,6 +393,12 @@ def get_defect_details(defect_id: str):
         raise HTTPException(
             status_code=400,
             detail=str(error)
+        )
+
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL database unavailable."
         )
 
     except Exception:
@@ -409,6 +441,12 @@ def review_defect(
             detail=str(error)
         )
 
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL database unavailable."
+        )
+
     except Exception:
         raise HTTPException(
             status_code=500,
@@ -446,6 +484,12 @@ def assign_defect(
         raise HTTPException(
             status_code=400,
             detail=str(error)
+        )
+
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL database unavailable."
         )
 
     except Exception:
@@ -488,6 +532,12 @@ def update_defect_status(
             detail=str(error)
         )
 
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL database unavailable."
+        )
+
     except Exception:
         raise HTTPException(
             status_code=500,
@@ -520,6 +570,12 @@ def get_defect_history(defect_id: str):
         raise HTTPException(
             status_code=400,
             detail=str(error)
+        )
+
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="PostgreSQL database unavailable."
         )
 
     except Exception:
