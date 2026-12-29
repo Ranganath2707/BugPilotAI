@@ -1,6 +1,8 @@
+
 import logging
 
 from fastapi import APIRouter, HTTPException
+from sqlalchemy.exc import SQLAlchemyError
 
 from backend.app.schemas.correction import (
     CorrectionRequest,
@@ -35,7 +37,8 @@ def correct_test_cases(request: CorrectionRequest):
             corrections=[
                 item.model_dump()
                 for item in request.corrections
-            ]
+            ],
+            project_id=request.project_id
         )
 
         return {
@@ -58,9 +61,20 @@ def correct_test_cases(request: CorrectionRequest):
             detail=str(error)
         )
 
+    except SQLAlchemyError:
+
+        logger.exception(
+            "Correction database persistence failed."
+        )
+
+        raise HTTPException(
+            status_code=503,
+            detail="Database persistence unavailable."
+        )
+
     except Exception:
 
-        logger.error("Test case correction failed.")
+        logger.exception("Test case correction failed.")
 
         raise HTTPException(
             status_code=500,

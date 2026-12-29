@@ -1,4 +1,4 @@
-
+﻿
 import { lazy, Suspense } from 'react'
 
 import {
@@ -13,84 +13,146 @@ import { Toaster } from 'sonner'
 import MainLayout from './components/layout/MainLayout'
 import { navigation } from './constants/navigation'
 
+
 const Dashboard = lazy(
   () => import('./pages/Dashboard')
 )
+
+const Projects = lazy(
+  () => import('./pages/Projects')
+)
+
+const WebsiteScanner = lazy(
+  () => import('./pages/WebsiteScanner')
+)
+
+const AIGeneration = lazy(
+  () => import('./pages/AIGeneration')
+)
+
+const TestCases = lazy(() => import('./pages/TestCases'))
+
+const ReviewApproval = lazy(() => import('./pages/ReviewApproval'))
 
 const PlaceholderPage = lazy(
   () => import('./pages/PlaceholderPage')
 )
 
+
 function PageLoader() {
+
   return (
-    <div
-      role="status"
-      className="flex min-h-[60vh] flex-col items-center justify-center"
-    >
+
+    <div className="flex min-h-[60vh] flex-col items-center justify-center">
+
       <LoaderCircle
-        size={40}
+        size={36}
         className="animate-spin text-brand-light"
       />
 
       <p className="mt-4 text-sm text-text-secondary">
-        Loading workspace...
+
+        Loading module...
+
       </p>
+
     </div>
+
   )
+
 }
 
+
 function App() {
+
   return (
+
     <BrowserRouter>
 
       <Toaster
         theme="dark"
         position="top-right"
         richColors
+        closeButton
       />
 
-      <Routes>
+      <Suspense fallback={<PageLoader />}>
 
-        <Route element={<MainLayout />}>
+        <Routes>
 
-          <Route
-            index
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <Dashboard />
-              </Suspense>
-            }
-          />
+          <Route element={<MainLayout />}>
 
-          {navigation
-            .filter((item) => item.path !== '/')
-            .map((item) => (
-              <Route
-                key={item.path}
-                path={item.path}
-                element={
-                  <Suspense fallback={<PageLoader />}>
-                    <PlaceholderPage title={item.name} />
-                  </Suspense>
-                }
-              />
-            ))}
+            <Route
+              index
+              element={<Dashboard />}
+            />
 
-          <Route
-            path="*"
-            element={
-              <Suspense fallback={<PageLoader />}>
-                <PlaceholderPage title="Page Not Found" />
-              </Suspense>
-            }
-          />
+            <Route
+              path="/projects"
+              element={<Projects />}
+            />
 
-        </Route>
+            <Route
+              path="/scanner"
+              element={<WebsiteScanner />}
+            />
 
-      </Routes>
+            <Route
+              path="/ai-generation"
+              element={<AIGeneration />}
+            />
+
+            <Route path="/test-cases" element={<TestCases />} />
+
+            <Route path="/review" element={<ReviewApproval />} />
+
+            {navigation
+              .filter(
+                (item) =>
+                  ![
+                    '/',
+                    '/projects',
+                    '/scanner',
+                    '/ai-generation',
+                    '/test-cases',
+                    '/review',
+                  ].includes(item.path)
+              )
+              .map((item) => (
+
+                <Route
+                  key={item.path}
+                  path={item.path}
+                  element={
+                    <PlaceholderPage
+                      title={item.name}
+                    />
+                  }
+                />
+
+              ))}
+
+            <Route
+              path="*"
+              element={
+                <PlaceholderPage
+                  title="Page Not Found"
+                />
+              }
+            />
+
+          </Route>
+
+        </Routes>
+
+      </Suspense>
 
     </BrowserRouter>
+
   )
+
 }
 
 export default App
+
+

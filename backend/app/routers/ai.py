@@ -3,6 +3,7 @@ import logging
 from fastapi import APIRouter, HTTPException
 from sqlalchemy.exc import SQLAlchemyError
 
+
 from backend.app.schemas.ai import (
     PreprocessRequest,
     ScenarioRequest,
@@ -12,7 +13,9 @@ from backend.app.schemas.ai import (
 )
 
 from backend.app.services.ai_service import AIService
-
+from backend.app.services.generation_history_service import (
+    GenerationHistoryService
+)
 
 logger = logging.getLogger(__name__)
 
@@ -198,3 +201,122 @@ def generate_test_data(request: TestDataRequest):
             status_code=500,
             detail="Test data generation failed."
         )
+
+@router.get(
+    "/history",
+    response_model=AIGenerationResponse
+)
+def get_generation_history():
+
+    try:
+
+        history = GenerationHistoryService().get_history()
+
+        return {
+            "success": True,
+            "message": "Generation history retrieved successfully.",
+            "data": history
+        }
+
+    except Exception as error:
+
+        logger.exception(
+            "Generation history retrieval failed."
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to retrieve generation history."
+        ) from error
+
+
+def retrieve_generation_report(
+    report_type,
+    generation_id
+):
+
+    try:
+
+        report = GenerationHistoryService().get_report(
+            report_type,
+            generation_id
+        )
+
+        return {
+            "success": True,
+            "message": "Generation report retrieved successfully.",
+            "data": report
+        }
+
+    except FileNotFoundError as error:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Generation report not found."
+        ) from error
+
+    except ValueError as error:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid generation ID or report."
+        ) from error
+
+    except Exception as error:
+
+        logger.exception(
+            "Generation report retrieval failed."
+        )
+
+        raise HTTPException(
+            status_code=500,
+            detail="Unable to retrieve generation report."
+        ) from error
+
+
+@router.get(
+    "/scenarios/{generation_id}",
+    response_model=AIGenerationResponse
+)
+def get_saved_scenarios(generation_id: str):
+
+    return retrieve_generation_report(
+        "scenarios",
+        generation_id
+    )
+
+
+@router.get(
+    "/test-data/{generation_id}",
+    response_model=AIGenerationResponse
+)
+def get_saved_test_data(generation_id: str):
+
+    return retrieve_generation_report(
+        "test-data",
+        generation_id
+    )
+
+
+@router.get(
+    "/test-cases/{generation_id}",
+    response_model=AIGenerationResponse
+)
+def get_saved_test_cases(generation_id: str):
+
+    return retrieve_generation_report(
+        "test-cases",
+        generation_id
+    )
+
+
+@router.get(
+    "/coverage/{coverage_id}",
+    response_model=AIGenerationResponse
+)
+def get_saved_coverage(coverage_id: str):
+
+    return retrieve_generation_report(
+        "coverage",
+        coverage_id
+    )

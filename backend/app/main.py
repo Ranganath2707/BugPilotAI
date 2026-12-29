@@ -13,7 +13,8 @@ from backend.app.routers import (
     defect,
     report,
     project,
-    dashboard
+    dashboard,
+    test_case
 )
 
 
@@ -76,6 +77,10 @@ app.include_router(
 
 app.include_router(
     report.router,
+    prefix=settings.API_PREFIX
+)
+app.include_router(
+    test_case.router,
     prefix=settings.API_PREFIX
 )
 

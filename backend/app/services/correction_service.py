@@ -1,4 +1,5 @@
-import json
+﻿import json
+import re
 
 from copy import deepcopy
 from pathlib import Path
@@ -81,7 +82,8 @@ class CorrectionService:
         self,
         generation_id,
         corrected_by,
-        corrections
+        corrections,
+        project_id=None
     ):
 
         corrected_by = corrected_by.strip()
@@ -214,6 +216,85 @@ class CorrectionService:
             ),
             "pending_approval": len(report["test_cases"])
         }
+
+        database_result = {
+            "status": "NOT_REQUESTED"
+        }
+
+        if project_id is not None:
+
+            from database.repositories.test_case_repository import (
+                TestCaseRepository
+            )
+
+            repository = TestCaseRepository()
+
+            original_records = repository.get_test_cases(
+                project_id=project_id,
+                generation_id=generation_id,
+                page_size=100
+            )
+
+            expected_ids = {
+                case["test_case_id"]
+                for case in original["test_cases"]
+            }
+
+            actual_ids = {
+                case["test_case_id"]
+                for case in original_records["items"]
+            }
+
+            if (
+                expected_ids != actual_ids
+                or original_records["total"] != len(expected_ids)
+            ):
+                raise ValueError(
+                    "Original generation does not belong "
+                    "to the selected project."
+                )
+
+            ai_service = AIService()
+
+            scan_report = ai_service.scanner_service.get_report(
+                report["source_scan_id"]
+            )
+
+            scenario_generation_id = report[
+                "source_scenario_generation_id"
+            ]
+
+            if not re.fullmatch(
+                r"GEN_[A-F0-9]{32}",
+                scenario_generation_id
+            ):
+                raise ValueError(
+                    "Invalid scenario generation ID."
+                )
+
+            scenario_path = (
+                Path("generated_scenarios")
+                / f"{scenario_generation_id}_scenarios.json"
+            )
+
+            with open(
+                scenario_path,
+                "r",
+                encoding="utf-8"
+            ) as file:
+
+                scenario_report = json.load(file)
+
+            report["project_id"] = project_id
+
+            database_result = ai_service.repository.save_test_cases(
+                project_id=project_id,
+                scan_report=scan_report,
+                scenario_report=scenario_report,
+                case_report=report
+            )
+
+        report["database"] = database_result
 
         output_path = (
             self.output_dir

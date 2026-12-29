@@ -1,3 +1,4 @@
+
 from pydantic import BaseModel, Field
 
 
@@ -32,6 +33,11 @@ class TestCaseCorrection(BaseModel):
 
 
 class CorrectionRequest(BaseModel):
+
+    project_id: int | None = Field(
+        default=None,
+        gt=0
+    )
 
     generation_id: str = Field(
         pattern=r"^TCGEN_[A-F0-9]{32}$"
