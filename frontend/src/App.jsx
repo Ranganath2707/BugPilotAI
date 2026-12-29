@@ -34,6 +34,8 @@ const TestCases = lazy(() => import('./pages/TestCases'))
 
 const ReviewApproval = lazy(() => import('./pages/ReviewApproval'))
 
+const TestExecution = lazy(() => import('./pages/TestExecution'))
+
 const PlaceholderPage = lazy(
   () => import('./pages/PlaceholderPage')
 )
@@ -106,7 +108,9 @@ function App() {
 
             <Route path="/review" element={<ReviewApproval />} />
 
-            {navigation
+            <Route path="/execution" element={<TestExecution />} />
+
+{navigation
               .filter(
                 (item) =>
                   ![
@@ -116,6 +120,7 @@ function App() {
                     '/ai-generation',
                     '/test-cases',
                     '/review',
+              '/execution',
                   ].includes(item.path)
               )
               .map((item) => (
@@ -154,5 +159,6 @@ function App() {
 }
 
 export default App
+
 
 
