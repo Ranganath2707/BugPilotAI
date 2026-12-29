@@ -36,6 +36,8 @@ const ReviewApproval = lazy(() => import('./pages/ReviewApproval'))
 
 const TestExecution = lazy(() => import('./pages/TestExecution'))
 
+const DefectManagement = lazy(() => import('./pages/DefectManagement'))
+
 const PlaceholderPage = lazy(
   () => import('./pages/PlaceholderPage')
 )
@@ -110,6 +112,8 @@ function App() {
 
             <Route path="/execution" element={<TestExecution />} />
 
+<Route path="/defects" element={<DefectManagement />} />
+
 {navigation
               .filter(
                 (item) =>
@@ -121,6 +125,7 @@ function App() {
                     '/test-cases',
                     '/review',
               '/execution',
+              '/defects',
                   ].includes(item.path)
               )
               .map((item) => (
@@ -159,6 +164,7 @@ function App() {
 }
 
 export default App
+
 
 
 
