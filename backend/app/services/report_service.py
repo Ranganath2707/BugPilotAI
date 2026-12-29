@@ -1,4 +1,4 @@
-import json
+﻿import json
 import re
 from pathlib import Path
 
@@ -180,7 +180,7 @@ class ReportService:
                 "test_case_generation_id":
                     test_case_generation_id,
                 "execution_id": execution_id,
-                "defect_scope": "ALL_DATABASE_DEFECTS",
+                "defect_scope": "VERIFIED_PROJECT_OR_NO_DEFECTS",
                 "report": self.get_file_details(report_path)
             }
         }
@@ -203,7 +203,7 @@ class ReportService:
             "data": {
                 "report_type": "PDF",
                 "execution_id": execution_id,
-                "defect_scope": "ALL_DATABASE_DEFECTS",
+                "defect_scope": "VERIFIED_PROJECT_OR_NO_DEFECTS",
                 "report": self.get_file_details(report_path)
             }
         }

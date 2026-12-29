@@ -1,3 +1,5 @@
+﻿from export_engine.project_scope import resolve_execution_project
+
 import json
 from io import BytesIO
 from pathlib import Path
@@ -420,8 +422,8 @@ class PDFExporter:
         ))
 
         story.append(self.paragraph(
-            "This section contains all issue drafts "
-            "stored in the defect database. They may "
+            "This section contains project-scoped issue drafts "
+            "when project ownership is recorded. They may "
             "originate from different execution runs. "
             "A failed test does not automatically "
             "confirm an application defect."
@@ -673,7 +675,7 @@ class PDFExporter:
         ))
 
         story.append(self.paragraph(
-            f"The defect database contains "
+            f"The included project defect records contain "
             f"{len(defects)} issue records, including "
             f"{confirmed} human-approved defects and "
             f"{rejected} rejected drafts."
@@ -714,7 +716,16 @@ class PDFExporter:
                 "Invalid execution report"
             )
 
-        defects = self.repository.list_defects()
+        project_id = resolve_execution_project(execution)
+
+        if type(project_id) is int and project_id > 0:
+            defects = self.repository.list_defects(
+                project_id=project_id
+            )
+        else:
+            # Legacy execution without project ownership.
+            # Never include unrelated project defects.
+            defects = []
 
         summary = self.calculate_summary(results)
 
@@ -798,3 +809,4 @@ class PDFExporter:
         )
 
         return output_path
+

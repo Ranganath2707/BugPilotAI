@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from "react";
 
 import {
@@ -267,9 +267,7 @@ export default function Reports() {
         <AlertTriangle size={20} />
 
         <p>
-          Excel and PDF reports currently include defect
-          records from all database projects. The defect
-          sections are not project-specific.
+          Excel and PDF reports include defects from the verified project only. Legacy executions without verified project ownership exclude defect records.
         </p>
       </div>
 
@@ -533,3 +531,4 @@ export default function Reports() {
     </div>
   );
 }
+

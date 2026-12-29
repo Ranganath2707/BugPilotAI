@@ -1,3 +1,5 @@
+﻿from export_engine.project_scope import resolve_execution_project
+
 import json
 
 from pathlib import Path
@@ -504,7 +506,15 @@ class ExcelExporter:
                 "Scenario and test case reports do not match"
             )
 
-        defects = self.repository.list_defects()
+        project_id = resolve_execution_project(execution)
+
+        if type(project_id) is int and project_id > 0:
+            defects = self.repository.list_defects(
+                project_id=project_id
+            )
+        else:
+            # Never include unrelated project defects.
+            defects = []
 
         workbook = Workbook()
 
@@ -545,3 +555,4 @@ class ExcelExporter:
         workbook.close()
 
         return output_path
+
